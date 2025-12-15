@@ -303,12 +303,6 @@ const VideoMemories = () => {
         )}
       </AnimatePresence>
 
-      {/* Decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-pink-500/10 rounded-full filter blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-rose-500/10 rounded-full filter blur-3xl" />
-      </div>
-
       <div className="text-center mb-12">
         <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent mb-4">
           Video Memories

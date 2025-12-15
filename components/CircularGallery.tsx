@@ -480,11 +480,11 @@ class App {
   ) {
     const defaultItems = [
       {
-        image: '/antaragini.jpeg',
-        text: 'Antaragini 1'
+        image: '/ganpati1.jpeg',
+        text: 'ganpati'
       },
       {
-        image: '/antaragini1.jpeg',
+        image: '/antaragini.jpeg',
         text: 'Antaragini 2'
       },
       {
@@ -492,7 +492,7 @@ class App {
         text: 'practical'
       },
       {
-        image: '/antaragini4.jpeg',
+        image: '/ribbon.jpeg',
         text: 'Antaragini 4'
       },
       {
@@ -500,20 +500,20 @@ class App {
         text: 'Cafe Time'
       },
       {
-        image: '/cafe2.jpeg',
+        image: '/camp.jpeg',
         text: 'Coffee Break'
       },
       {
-        image: '/koradi.jpeg',
+        image: '/nightwalk.jpeg',
         text: 'Sweet Moments'
       },
        {
-        image: '/halloween1.jpeg',
+        image: '/fresher.jpeg',
         text: 'Coffee Break'
       },
       {
-        image: '/cake.jpeg',
-        text: 'Sweet Moments'
+       image: '/antaragini4.jpeg',
+        text: 'Antaragini 4'
       }
     ];
     const galleryItems = items && items.length ? items : defaultItems;
@@ -647,7 +647,7 @@ interface CircularGalleryProps {
 export default function CircularGallery({
   items,
   bend = 3,
-  textColor = '#ffffff',
+  textColor = '#000000ff',
   borderRadius = 0.05,
   font = 'bold 30px Figtree',
   scrollSpeed = 2,

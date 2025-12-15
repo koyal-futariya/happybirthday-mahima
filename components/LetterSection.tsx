@@ -14,9 +14,9 @@ type Photo = {
 
 // Initial scattered positions (your original)
 const PHOTOS: Photo[] = [
-  { id: 1, url: "/bdy.jpeg", rotation: -4, x: 0, y: 0 },
+  { id: 1, url: "/gemini.jpeg", rotation: -4, x: 0, y: 0 },
   { id: 2, url: "/mandir.jpg", rotation: 3, x: 8, y: -8 },
-  { id: 3, url: "/practical2.jpeg", rotation: -2, x: -48, y: 8 },
+  { id: 3, url: "/hadimba.jpeg", rotation: -2, x: -48, y: 8 },
   { id: 4, url: "/bdy.jpeg", rotation: 5, x: 58, y: 14 },
 ];
 
@@ -98,11 +98,14 @@ const DraggableCard = ({
       "
     >
       <div className="flex-1 bg-gray-200 overflow-hidden relative mb-3 sm:mb-4 lg:mb-5 pointer-events-none rounded-sm border border-gray-100/50">
-        <img
-          src={photo.url}
-          alt="Memory"
-          className="w-full h-full object-cover select-none pointer-events-none"
-        />
+        <div className="w-full h-full overflow-hidden">
+          <img
+            src={photo.url}
+            alt="Memory"
+            className="w-full h-full object-cover select-none pointer-events-none scale-110 hover:scale-125 transition-transform duration-300"
+            style={{ transformOrigin: 'center center' }}
+          />
+        </div>
       </div>
     </motion.div>
   );

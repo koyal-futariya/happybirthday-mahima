@@ -185,14 +185,7 @@ export default function Hero() {
               Start our story
               <span className="group-hover:translate-x-1 transition-transform">➜</span>
             </a>
-            <a
-              href="#fun"
-              className="inline-flex items-center gap-2 rounded-full bg-white/90 text-red-700
-                         px-4 py-2 sm:px-5 sm:py-2.5 text-xs md:text-sm font-medium border border-red-100 shadow-sm
-                         hover:bg-white transition-all hover:text-red-800"
-            >
-              Play our silly quiz 😏
-            </a>
+            
           </div>
 
           <p className="mt-3 sm:mt-4 text-[11px] md:text-xs text-red-600/80">
@@ -234,11 +227,11 @@ export default function Hero() {
             </div>
 
             {/* taped mini pic (kept hidden below md like you had) */}
-            <div className="hidden md:block absolute -right-28 -bottom-16 w-[180px] rotate-[7deg] transition-all duration-300 hover:scale-105 z-20">
-              <div className="relative bg-white rounded-2xl shadow-xl border-2 border-pink-100 px-3 pt-3 pb-4">
-                <div className="absolute -top-3 left-6 h-6 w-10 bg-pink-200/80 rounded-sm rotate-[-8deg]" />
-                <div className="overflow-hidden rounded-xl bg-pink-50 aspect-[3/4] flex items-center justify-center">
-                  <img src="/cafe.jpg" alt="Us together" className="h-full w-full object-cover" />
+            <div className="hidden md:block absolute -right-28 -bottom-14 w-[220px] rotate-[7deg] transition-all duration-300 hover:scale-105 z-20">
+              <div className="relative bg-white rounded-2xl shadow-xl border-2 border-pink-100 px-4 pt-2 pb-3">
+                <div className="absolute -top-2 left-8 h-5 w-12 bg-pink-200/80 rounded-sm rotate-[-8deg]" />
+                <div className="overflow-hidden rounded-xl bg-pink-50 aspect-[4/3] flex items-center justify-center">
+                  <img src="/cafe.jpeg" alt="Us together" className="h-full w-full object-cover" />
                 </div>
    
               </div>
