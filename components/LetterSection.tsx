@@ -128,14 +128,34 @@ export default function LetterSection() {
   };
 
   return (
-    <div
-      className="
-        min-h-screen bg-white grid place-items-center overflow-hidden relative
-        perspective-1000
-        px-3 sm:px-4
-        py-10 sm:py-14
-      "
+    <div className="relative -mt-6 md:-mt-8">
+      <div className="text-center relative z-10 px-1">
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="px-1"
+        >
+          <h2 className="text-2xl xs:text-3xl md:text-5xl font-bold bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent mb-1.5 md:mb-3 tracking-tight">
+            A Letter For You
+          </h2>
+          <div className="w-16 xs:w-20 h-0.5 xs:h-1 bg-gradient-to-r from-indigo-400 to-pink-400 mx-auto mb-1.5 xs:mb-2 md:mb-3 rounded-full blur-[0.5px]" />
+          <p className="text-sm xs:text-base md:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto font-light leading-snug xs:leading-relaxed px-1">
+            Dear Mahima, <br className="hidden xs:block" />
+            <span className="xs:hidden"> </span>I wanted to share a special message with you. Here it is:
+          </p>
+        </motion.div>
+      </div>
+      
+      <div
+        className="
+          min-h-[calc(100vh-160px)] h-[600px] md:h-[800px] bg-white grid place-items-center overflow-hidden relative
+          perspective-1000
+          px-1.5 sm:px-3
+          -mt-4 md:-mt-6
+        "
     >
+      
       {/* 1. CENTRAL PHOTO (Replaces Envelope) */}
       <div className="col-start-1 row-start-1 flex flex-col items-center justify-center z-0">
         <motion.div
@@ -194,17 +214,19 @@ export default function LetterSection() {
               w-full
               max-w-[95vw]
               sm:max-w-2xl
-              md:max-w-3xl
-              lg:max-w-4xl
-              p-5 sm:p-8 lg:p-10
-              rounded-sm shadow-2xl relative overflow-hidden
+              md:max-w-2xl
+              lg:max-w-3xl
+              max-h-[85vh]
+              overflow-y-auto
+              p-4 sm:p-6 lg:p-8
+              rounded-sm shadow-2xl relative
             "
             onClick={(e) => e.stopPropagation()}
           >
             {/* Paper Texture */}
             <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')]" />
             {/* Decorative Border */}
-            <div className="absolute inset-3 sm:inset-4 border-2 border-double border-red-100 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/70 to-transparent z-10 pointer-events-none" />
 
             <button
               onClick={() => setShowFullLetter(false)}
@@ -221,7 +243,7 @@ export default function LetterSection() {
                 Happy Birthday!
               </h2>
 
-              <div className="prose prose-sm sm:prose-base lg:prose-lg leading-relaxed font-serif text-gray-700 whitespace-pre-line text-left pl-3 sm:pl-4 border-l-4 border-red-200">
+              <div className="prose prose-sm sm:prose-base leading-relaxed font-serif text-gray-700 whitespace-pre-line text-left pl-3 sm:pl-4 border-l-2 border-red-100">
                 {BIRTHDAY_TEXT}
               </div>
 
@@ -235,6 +257,7 @@ export default function LetterSection() {
           </motion.div>
         </motion.div>
       )}
+    </div>
     </div>
   );
 }

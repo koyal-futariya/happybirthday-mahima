@@ -80,7 +80,7 @@ class Title {
   font: string;
   mesh!: Mesh;
 
-  constructor({ gl, plane, renderer, text, textColor = '#545050', font = '30px sans-serif' }: TitleProps) {
+  constructor({ gl, plane, renderer, text, textColor = '#000000', font = '30px sans-serif' }: TitleProps) {
     autoBind(this);
     this.gl = gl;
     this.plane = plane;
@@ -364,11 +364,11 @@ class Media {
         this.plane.program.uniforms.uViewportSizes.value = [this.viewport.width, this.viewport.height];
       }
     }
-    this.scale = this.screen.height / 1500;
-    this.plane.scale.y = (this.viewport.height * (900 * this.scale)) / this.screen.height;
-    this.plane.scale.x = (this.viewport.width * (700 * this.scale)) / this.screen.width;
+    this.scale = this.screen.height / 1800;  // Increased denominator for smaller scale
+    this.plane.scale.y = (this.viewport.height * (750 * this.scale)) / this.screen.height;  // Reduced from 900
+    this.plane.scale.x = (this.viewport.width * (600 * this.scale)) / this.screen.width;  // Reduced from 700
     this.plane.program.uniforms.uPlaneSizes.value = [this.plane.scale.x, this.plane.scale.y];
-    this.padding = 2;
+    this.padding = 1.5;  // Reduced padding for a more compact look
     this.width = this.plane.scale.x + this.padding;
     this.widthTotal = this.width * this.length;
     this.x = this.width * this.index;
@@ -421,7 +421,7 @@ class App {
     {
       items,
       bend = 1,
-      textColor = '#ffffff',
+      textColor = '#000000',
       borderRadius = 0,
       font = 'bold 30px Figtree',
       scrollSpeed = 2,
@@ -481,39 +481,39 @@ class App {
     const defaultItems = [
       {
         image: '/ganpati1.jpeg',
-        text: 'ganpati'
+        text: 'Ganpati'
       },
       {
         image: '/antaragini.jpeg',
-        text: 'Antaragini 2'
+        text: 'Antaragini '
       },
       {
         image: '/practical2.jpeg',
-        text: 'practical'
+        text: 'Practical'
       },
       {
         image: '/ribbon.jpeg',
-        text: 'Antaragini 4'
+        text: 'Ganpati'
       },
       {
         image: '/shivajijynti.jpeg',
-        text: 'Cafe Time'
+        text: 'Shivaji Jayanti'
       },
       {
         image: '/camp.jpeg',
-        text: 'Coffee Break'
+        text: 'Camp fun'
       },
       {
         image: '/nightwalk.jpeg',
-        text: 'Sweet Moments'
+        text: 'Navratri'
       },
        {
         image: '/fresher.jpeg',
-        text: 'Coffee Break'
+        text: 'Freshers'
       },
       {
        image: '/antaragini4.jpeg',
-        text: 'Antaragini 4'
+        text: 'Antaragini '
       }
     ];
     const galleryItems = items && items.length ? items : defaultItems;
@@ -647,7 +647,7 @@ interface CircularGalleryProps {
 export default function CircularGallery({
   items,
   bend = 3,
-  textColor = '#000000ff',
+  textColor = '#000000',
   borderRadius = 0.05,
   font = 'bold 30px Figtree',
   scrollSpeed = 2,
@@ -674,9 +674,19 @@ export default function CircularGallery({
   }, [items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase]);
   
   return (
+    <>
+    <div className="text-center -mb-20">
+        <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent ">
+          Photo Memories
+        </h2>
+        <div className="w-20 h-1 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto  rounded-full" />
+        
+        
+      </div>
     <div 
       className="w-full h-full overflow-hidden cursor-grab active:cursor-grabbing" 
       ref={containerRef} 
     />
+    </>
   );
 }
